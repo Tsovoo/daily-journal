@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diary Journal</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <h1><i class="ti ti-notebook"></i> My diary</h1>
+      <span class="date-badge" id="today-date"></span>
+    </div>
+
+    <div class="editor-card">
+      <div class="mood-row">
+        <span class="mood-label">Feeling:</span>
+        <button class="mood-btn" onclick="selectMood(this,'😊 Happy')">😊 Happy</button>
+        <button class="mood-btn" onclick="selectMood(this,'😐 Middle idk')">😐 Middle idk</button>
+        <button class="mood-btn" onclick="selectMood(this,'😔 Boring')">😔 Boring</button>
+        <button class="mood-btn" onclick="selectMood(this,'🔥 Energetic')">🔥 Energetic</button>
+      </div>
+      <textarea id="entry-text" placeholder="Өнөөдөр юу болов? Юу бодов?..."></textarea>
+      <div class="media-row" id="media-preview-row">
+        <label class="media-add">
+          <i class="ti ti-photo-plus"></i>
+          <span>Upload..</span>
+          <input type="file" accept="image/*,video/*" multiple onchange="addMedia(event)">
+        </label>
+      </div>
+      <div class="action-row">
+        <button class="btn-cancel" onclick="clearForm()">Clear</button>
+        <button class="btn-save" onclick="saveEntry()">
+          <i class="ti ti-device-floppy"></i> Save
+        </button>
+      </div>
+    </div>
+
+    <div class="search-bar">
+      <i class="ti ti-search"></i>
+      <input type="text" id="search-input" placeholder="Тэмдэглэл хайх..." oninput="renderEntries()">
+    </div>
+
+    <div class="entries-section">
+      <h2>last diary</h2>
+      <div id="entries-list"></div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
